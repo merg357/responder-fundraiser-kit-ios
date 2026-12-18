@@ -1,0 +1,8 @@
+{
+  "appId": "com.mergifystudios.responderfundraiserkit",
+  "appName": "ResponderFundraiserKit",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

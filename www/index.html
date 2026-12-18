@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Responder Fundraiser Kit</title>
+<style>
+:root{--bg:#0b1017;--panel:#141b28;--panel2:#1a2334;--line:#26314a;--ink:#eef2f8;--mut:#93a1b5;--acc:#ff5a5a;--acc2:#ffb02e;--ok:#3ecf7a;--warn:#ffb02e;--bad:#ff5a5a;--radius:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#0d1420,#0b1017);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:10px}
+header .ttl{font-size:19px;font-weight:800;letter-spacing:.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sub{font-size:12px;color:var(--mut);font-weight:600}
+#btnBack{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 13px;font-size:15px;font-weight:700;display:none}
+main{padding:14px 14px 90px;max-width:760px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 12px}
+.card h3{margin:0 0 8px;font-size:16px}
+.mut{color:var(--mut)} .small{font-size:13px} .tiny{font-size:11.5px}
+.big{font-size:30px;font-weight:800;letter-spacing:.2px}
+button{font-family:inherit;cursor:pointer}
+.btn{background:var(--acc);color:#0b1017;border:none;border-radius:11px;padding:12px 16px;font-size:15.5px;font-weight:800;width:100%}
+.btn.acc2{background:var(--acc2);color:#0b1017}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{width:auto;padding:8px 13px;font-size:14px}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px}.row>*{flex:1}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700}
+.chip.on{background:var(--acc);color:#0b1017;border-color:var(--acc)}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin:0 0 10px;text-align:left;width:100%;color:var(--ink)}
+.item .t{font-weight:800;font-size:16px}
+.item .d{color:var(--mut);font-size:13px;margin-top:2px}
+.badge{display:inline-block;border-radius:999px;padding:2.5px 10px;font-size:12px;font-weight:800;vertical-align:middle}
+.badge.ok{background:rgba(62,207,122,.16);color:var(--ok)}
+.badge.warn{background:rgba(255,176,46,.16);color:var(--warn)}
+.badge.bad{background:rgba(255,90,90,.16);color:var(--bad)}
+.badge.dim{background:var(--panel2);color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+canvas.pv{width:100%;height:auto;background:#fff;border-radius:10px;display:block}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv b{text-align:right}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.check input{width:22px;height:22px;flex:none;margin:0}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;background:#0d1420;border-top:1px solid var(--line);display:flex;z-index:30}
+nav#tabs button{flex:1;background:none;border:none;color:var(--mut);padding:11px 2px 13px;font-size:12.5px;font-weight:700}
+nav#tabs button.on{color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#222e44;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.notice{border-left:4px solid var(--warn);background:rgba(255,176,46,.08);padding:10px 12px;border-radius:8px;font-size:13.5px;margin:10px 0}
+.good{border-left-color:var(--ok);background:rgba(62,207,122,.08)}
+a{color:var(--acc)}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{flex:1;background:none;border:none;color:var(--mut);padding:10px 4px;font-weight:800;font-size:14px}
+.seg button.on{background:var(--acc);color:#0b1017}
+</style>
+</head>
+<body>
+<header>
+  <button id="btnBack" type="button">‹ Back</button>
+  <div style="flex:1;min-width:0"><div class="ttl" id="hdrTitle">Responder Fundraiser Kit</div><div class="sub" id="hdrSub"></div></div>
+</header>
+<main id="main">
+<div id="toast"></div>
+<script>
+"use strict";
+const SLUG = "responder-fundraiser-kit";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+const money2 = n => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+function toast(msg, ms) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(window.__toastT); window.__toastT = setTimeout(() => t.classList.remove("on"), ms || 2400);
+}
+/* ---------- storage ---------- */
+function loadJSON(key, fallback) {
+  try { const v = localStorage.getItem(SLUG + "_" + key); return v ? JSON.parse(v) : fallback; }
+  catch (e) { return fallback; }
+}
+function saveJSON(key, val) { try { localStorage.setItem(SLUG + "_" + key, JSON.stringify(val)); } catch (e) {} }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+/* ---------- navigation ---------- */
+let __view = "home", __stack = [];
+window.__curView = "home";
+function show(name, push) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
+  const el = $("view-" + name);
+  if (el) el.classList.add("on");
+  if (push && __view !== name) __stack.push(__view);
+  __view = name; window.__curView = name;
+  const sub = name !== "home";
+  $("btnBack").style.display = sub ? "block" : "none";
+  document.querySelectorAll("nav#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === name));
+  try { if (window.AndroidBridge && AndroidBridge.setSubScreen) AndroidBridge.setSubScreen(sub); } catch (e) {}
+  window.scrollTo(0, 0);
+  if (window.__onShow) window.__onShow(name);
+}
+function goBack() {
+  const prev = __stack.pop();
+  if (prev) show(prev, false); else show("home", false);
+}
+window.PRBack = goBack;
+$("btnBack").addEventListener("click", goBack);
+/* ---------- bridges (native when present; recorded for QC in a browser) ---------- */
+window.__exports = [];
+function bridgeRec(kind, name, data) { window.__exports.push({kind, name, data}); window.__lastExport = {kind, name, data}; }
+const FB = () => (window.ForgeBridge || null);
+function exportPng(canvas, name) {
+  const url = canvas.toDataURL("image/png");
+  const b64 = url.split(",")[1];
+  bridgeRec("png", name, url);
+  const fb = FB(); if (fb && fb.savePng) fb.savePng(b64, name); else toast("Saved " + name);
+}
+function shareCanvas(canvas, name, text) {
+  const url = canvas.toDataURL("image/png");
+  bridgeRec("sharePng", name, url);
+  const fb = FB(); if (fb && fb.sharePng) fb.sharePng(url.split(",")[1], name, text || "");
+}
+function exportPdfPages(canvases, name, wIn, hIn) {
+  const pages = canvases.map(c => c.toDataURL("image/png").split(",")[1]);
+  bridgeRec("pdfMulti", name, {pages: pages.length, wIn, hIn, first: canvases[0].toDataURL("image/png")});
+  const fb = FB(); if (fb && fb.savePdfMulti) fb.savePdfMulti(JSON.stringify(pages), name, wIn, hIn); else toast("Saved " + name);
+}
+function exportPdfExact(canvas, name, wIn, hIn) {
+  const url = canvas.toDataURL("image/png");
+  bridgeRec("pdfExact", name, {wIn, hIn, img: url});
+  const fb = FB(); if (fb && fb.savePdfExact) fb.savePdfExact(url.split(",")[1], name, wIn, hIn); else toast("Saved " + name);
+}
+function exportText(text, name) {
+  bridgeRec("text", name, text);
+  const fb = FB(); if (fb && fb.saveText) fb.saveText(text, name); else toast("Saved " + name);
+}
+function shareText(text, subject) {
+  bridgeRec("shareText", subject || "", text);
+  const fb = FB(); if (fb && fb.shareText) fb.shareText(text, subject || "");
+}
+function openExt(url) {
+  bridgeRec("url", url, url);
+  try { if (window.AndroidBridge && AndroidBridge.openUrl) { AndroidBridge.openUrl(url); return; } } catch (e) {}
+  window.open(url, "_blank");
+}
+window.__onForgeResult = (action, ok) => { if (!ok) toast("That export did not finish — try again"); };
+/* ---------- fleet review gate (REVIEW-GATE-STANDARD, canonical) ----------
+   Fires from a success moment only, after the 3rd completed core action,
+   at most once per 30 days, at most twice lifetime. */
+const XP_SEEN = SLUG + "_xp_sessions", XP_LAST = SLUG + "_xp_last", XP_SHOWN = SLUG + "_xp_shown", XP_COUNT = SLUG + "_xp_count";
+const XP = {
+  sessions: 0,
+  init() {
+    try { this.sessions = (parseInt(localStorage.getItem(XP_SEEN) || "0", 10) || 0) + 1; localStorage.setItem(XP_SEEN, String(this.sessions)); }
+    catch (e) { this.sessions = 2; }
+  },
+  count() { try { return parseInt(localStorage.getItem(XP_COUNT) || "0", 10) || 0; } catch (e) { return 0; } },
+  eligible() {
+    try {
+      if (this.count() < 3) return false;
+      if ((parseInt(localStorage.getItem(XP_SHOWN) || "0", 10) || 0) >= 2) return false;
+      const last = parseInt(localStorage.getItem(XP_LAST) || "0", 10) || 0;
+      if (last && Date.now() - last < 30 * 24 * 3600 * 1000) return false;
+    } catch (e) { return false; }
+    return true;
+  },
+  success() {
+    try { localStorage.setItem(XP_COUNT, String(this.count() + 1)); } catch (e) {}
+    if (!this.eligible()) return;
+    if (!(window.ReviewBridge && ReviewBridge.requestReview)) return;
+    try {
+      localStorage.setItem(XP_LAST, String(Date.now()));
+      localStorage.setItem(XP_SHOWN, String((parseInt(localStorage.getItem(XP_SHOWN) || "0", 10) || 0) + 1));
+    } catch (e) {}
+    try { ReviewBridge.requestReview(); } catch (e) {}
+  }
+};
+XP.init();
+</script>
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="k">Responder merch fundraisers · Free</div>
+    <h2>Run the fundraiser like a program, not a post.</h2>
+    <p>Nine phases, real checklists, and economics in dollars per item — the planning kit for department, auxiliary and memorial merchandise fundraisers run the ShiftWorx way. This app plans and prepares. It takes no payments, collects no donations, and verifies nothing — verification is ShiftWorx's job, in person, with documents.</p>
+    <div class="row"><button class="btn acc" data-act="new-campaign">+ New campaign</button><button class="btn ghost" data-act="go-econ">Economics calculator</button></div>
+  </div>
+  <div class="card" style="border-color:var(--warn)">
+    <p><b>Draft status, stated plainly:</b> the ShiftWorx fundraiser program documents this kit is built from are marked DRAFT — FOR ATTORNEY/CPA REVIEW — NOT YET IN USE. Treat every checklist and figure here as planning material to confirm with ShiftWorx before a real campaign, not as approved program terms.</p>
+  </div>
+  <h3 class="sec">Campaigns</h3>
+  <div id="camp-list"></div>
+</section>
+
+<section class="view" id="view-camp">
+  <div id="camp-head"></div>
+  <div id="phase-list"></div>
+  <div class="row"><button class="btn ghost" data-act="export-plan">Export campaign plan (text)</button><button class="btn ghost" data-act="go-shiftworx">Start it on ShiftWorx</button></div>
+</section>
+
+<section class="view" id="view-econ">
+  <h3 class="sec">Per-item economics (the D05 method)</h3>
+  <p class="tiny">Full-revenue method: shipping charged to the buyer is revenue, shipping cost is a cost — both lines always appear. Platform fee is a flat $2.50 per item (any item, any campaign). Processing is 2.9% + $0.30 on the total charged. Figures are per-item DOLLARS — this kit never quotes a "% of proceeds", because a percentage hides the shipping math.</p>
+  <div class="grid2">
+    <label class="fld">Item price ($)<input id="e-price" type="number" step="0.01" value="29.99"></label>
+    <label class="fld">Production cost ($)<input id="e-prod" type="number" step="0.01" value="10.05"></label>
+    <label class="fld">Shipping cost ($)<input id="e-shipcost" type="number" step="0.01" value="4.49"></label>
+    <label class="fld">Shipping charged to buyer ($)<input id="e-shipcharged" type="number" step="0.01" value="5.99"></label>
+    <label class="fld">Items expected to sell<input id="e-items" type="number" step="1" value="100"></label>
+    <label class="fld">Campaign close date<input id="e-close" type="date"></label>
+  </div>
+  <div id="econ-out"></div>
+  <div class="card">
+    <h4>Buyer disclosure — written the corrected way</h4>
+    <div id="disclosure"></div>
+    <button class="btn ghost" data-act="copy-disclosure">Copy disclosure text</button>
+  </div>
+  <div class="card">
+    <h4>Payout &amp; reserve rules</h4>
+    <p>• Payouts run on <b>Fridays</b>, for orders delivered at least <b>7 days</b> earlier.</p>
+    <p>• A <b>$25 minimum</b> applies — waived on the final close-out payout.</p>
+    <p>• A <b>chargeback reserve</b> — the greater of $50 or 5% of net proceeds — is held and released <b>120 days after close</b>, so a late dispute is paid from the reserve, not from money the beneficiary already spent.</p>
+    <p>• Memorial campaigns stay on delivered+7 always.</p>
+  </div>
+  <button class="btn ghost" data-act="back">Back</button>
+</section>
+
+<section class="view" id="view-shiftworx">
+  <h3 class="sec">Where campaigns actually run</h3>
+  <div class="card">
+    <p>This kit is the planner. Campaigns themselves run on <b>ShiftWorx</b> (shiftworx.net) — the responder marketplace where the store, the checkout, the verification and the payouts live. The button opens ShiftWorx in your browser; this app sends nothing with it.</p>
+    <p>Recommended first campaign, from the program's own guidance: a <b>department or auxiliary</b> campaign, not a memorial. Memorial campaigns carry a next-of-kin consent gate (Phase 2 in this kit) that must clear before any design work — plan for it, don't discover it.</p>
+    <button class="btn acc" data-act="open-shiftworx">Open shiftworx.net</button>
+  </div>
+  <button class="btn ghost" data-act="back">Back</button>
+</section>
+
+<nav id="tabs">
+  <button type="button" data-view="home" class="on">Campaigns</button>
+  <button type="button" data-view="econ">Economics</button>
+  <button type="button" data-view="shiftworx">ShiftWorx</button>
+</nav>
+<style>
+.checkrow{display:flex;gap:9px;align-items:flex-start;font-size:14px;margin:9px 0}
+.checkrow input{accent-color:var(--acc);width:20px;height:20px;flex:none}
+.warnline{color:var(--bad);font-weight:700}
+</style>
+
+</main>
+<script>
+"use strict";
+/* Responder Fundraiser Kit — the ShiftWorx fundraiser program
+   (~/workspace/shiftworx-processes/fundraiser-program/, docs D01-D11
+   + ECONOMICS-FIXED.md) as a PLANNER. Binding walls:
+   - NO payments, NO donation collection, NO checkout anything.
+   - NO "verified" labels: verification is ShiftWorx's, done with
+     documents; this app prepares a file, it confers nothing.
+   - Economics disclosed per item in DOLLARS, never "% of proceeds".
+   - Memorial campaigns: next-of-kin consent (D04) gates design work.
+   - The source program is DRAFT — FOR ATTORNEY/CPA REVIEW — NOT YET
+     IN USE, and the app carries that status on its home screen.
+   Economics (ECONOMICS-FIXED §1, full-revenue method, cents):
+   buyerPays = price + shippingCharged
+   processing = round(2.9% x buyerPays) + 30
+   net = buyerPays - production - shippingCost - 250 (flat fee) - processing
+   Anchor: 3598 - 1005 - 449 - 250 - 134 = 1760 ($17.60). */
+var PHASES = [
+  { name: "Phase 1 — Intake & eligibility", steps: ["Beneficiary classified (501(c)(3) / department / local-auxiliary / foundation / individual-family) — classification branches everything downstream", "Intake packet completed and recorded", "Declined? Rejection note written and kept"] },
+  { name: "Phase 2 — Verification prep", steps: ["Beneficiary documents gathered for ShiftWorx's verification (IRS/EIN records, state charity check, authority letter for departments — signer must actually hold authority)", "Payout destination identified — verified by ShiftWorx, never by this app", "Design/IP: mark authorization covering merchandise sale", "MEMORIAL ONLY: next-of-kin consent (D04) signed BEFORE any design work"] },
+  { name: "Phase 3 — Campaign setup", steps: ["Organizer/Beneficiary Agreement executed BEFORE build", "Economics regenerated for the actual products (never reuse example numbers)", "Written design proof approval on file", "Goal stated as a goal — ShiftWorx has no print minimum; a goal is motivation, not a threshold", "Campaign page reviewed rendered, before launch"] },
+  { name: "Phase 4 — Launch", steps: ["Launch kit ready (QR flyer, share copy)", "Organizer signs the promotion commitment — the organizer's network is the #1 success factor; the platform provides zero distribution"] },
+  { name: "Phase 5 — Live operations", steps: ["Daily 3-way reconciliation (payments / ledger / fulfillment)", "Midpoint tally sent to the organizer", "Weekly cost-drift re-run of the proceeds math", "Memorial campaigns: clone watch (marketplace sweep in week 1 and at press spikes)"] },
+  { name: "Phase 6 — Problem orders", steps: ["Defect/misprint/damage: fulfillment issue report filed within 30 days of delivery, with photo — missing the window makes it the campaign's cost", "Wrong size/colour/change of mind: not refundable on print-on-demand — the buyer policy says so up front", "Chargebacks: evidence due to the bank in 5–21 days; dispute fees are never returned"] },
+  { name: "Phase 7 — Close-out & payout", steps: ["Friday sweep of delivered+7 orders", "3-way reconciliation before any release", "Per-payout line-item statement issued", "Chargeback reserve held (greater of $50 or 5% of net proceeds), released 120 days after close", "Final campaign report to the beneficiary; closed page stays up with final results published"] },
+  { name: "Phase 8 — Records", steps: ["Campaign file retained 3 years minimum (7 years recommended for money records)", "File index ties ledger entries to the evidence folder"] },
+  { name: "Phase 9 — Repeat campaigns", steps: ["Delta re-check (~15 min): beneficiary status, signer rotation, payout status, FRESH memorial consent", "Verification is a dated record, not a permanent status"] }
+];
+function econCalc(price, prod, shipCost, shipCharged) {
+  var buyer = Math.round(price * 100) + Math.round(shipCharged * 100);
+  var processing = Math.round(buyer * 0.029) + 30;
+  var net = buyer - Math.round(prod * 100) - Math.round(shipCost * 100) - 250 - processing;
+  var lossOnRefund = Math.round(prod * 100) + Math.round(shipCost * 100) + processing;
+  var expected = Math.round(0.95 * net - 0.05 * lossOnRefund);
+  return { buyer: buyer, processing: processing, net: net, lossOnRefund: lossOnRefund, expected: expected };
+}
+function reserveFor(netProceedsCents) { return Math.max(5000, Math.round(netProceedsCents * 0.05)); }
+function disclosureText(netDollars) {
+  return "Where your money goes on this item: the purchase price includes production and shipping. ShiftWorx platform fee (flat, per item) −$2.50 · Card processing (2.9% + $0.30) is taken from the total charged. To the beneficiary: " + netDollars + " per item on a single-item order. A purchase is not a donation and is not tax-deductible. Any separate donation add-on is labeled at checkout. Estimated net proceeds per item — final amounts depend on fulfillment costs, refunds, and fees.";
+}
+var camps = loadJSON("campaigns", null);
+if (!camps) {
+  camps = [{ id: "sample", name: "Station 12 Auxiliary Tee Drive (sample — fictional)", beneficiary: "Station 12 Auxiliary", type: "local–auxiliary", memorial: false, consent: false,
+    checks: { "0-0": true, "0-1": true }, econ: { price: 29.99, prod: 10.05, shipCost: 4.49, shipCharged: 5.99, items: 100 } }];
+  saveJSON("campaigns", camps);
+}
+var curId = null;
+function byId(id) { return camps.filter(function (c) { return c.id === id; })[0]; }
+function phaseGate(camp, idx) {
+  if (camp.memorial && idx >= 2 && !camp.consent) return "Blocked: memorial campaign — next-of-kin consent (Phase 2) must be recorded before setup or design work.";
+  return null;
+}
+function renderHome() {
+  document.getElementById("camp-list").innerHTML = camps.map(function (c) {
+    var done = Object.keys(c.checks).length;
+    var total = PHASES.reduce(function (s, p) { return s + p.steps.length; }, 0);
+    return '<div class="card rec" data-open="' + c.id + '"><b>' + esc(c.name) + '</b><p class="tiny">' + esc(c.beneficiary) + " · " + esc(c.type) + (c.memorial ? " · MEMORIAL" : "") + " · " + done + "/" + total + " steps checked</p></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (el) {
+    el.addEventListener("click", function () { openCamp(el.getAttribute("data-open")); });
+  });
+}
+function openCamp(id) {
+  curId = id; var c = byId(id); if (!c) return;
+  document.getElementById("camp-head").innerHTML =
+    '<button class="btn ghost" data-act="back">← Campaigns</button><div class="card"><b style="font-size:18px">' + esc(c.name) + "</b>" +
+    '<p class="tiny">Beneficiary: ' + esc(c.beneficiary) + " · " + esc(c.type) + (c.memorial ? " · MEMORIAL campaign" : "") + "</p>" +
+    (c.memorial ? '<label class="checkrow"><input type="checkbox" id="consent-box" ' + (c.consent ? "checked" : "") + "> Next-of-kin consent recorded (D04) — required before setup/design</label>" : "") +
+    '<div class="grid2"><label class="fld">Campaign name<input id="c-name" type="text" value="' + esc(c.name) + '"></label>' +
+    '<label class="fld">Beneficiary<input id="c-bene" type="text" value="' + esc(c.beneficiary) + '"></label>' +
+    '<label class="fld">Beneficiary type<select id="c-type">' + ["501(c)(3)", "department", "local–auxiliary", "foundation", "individual-family"].map(function (t) { return '<option' + (c.type === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + "</select></label>" +
+    '<label class="fld">Memorial campaign?<select id="c-mem"><option value="no"' + (!c.memorial ? " selected" : "") + '>No</option><option value="yes"' + (c.memorial ? " selected" : "") + ">Yes — consent gate applies</option></select></label></div>" +
+    '<button class="btn ghost" data-act="save-camp">Save campaign details</button>' +
+    '<p class="tiny">This kit prepares the campaign file. Verification, the store, checkout and payouts are ShiftWorx\'s — nothing here makes a campaign "verified".</p></div>';
+  document.getElementById("phase-list").innerHTML = PHASES.map(function (p, pi) {
+    var gate = phaseGate(c, pi);
+    return '<div class="card"><b>' + esc(p.name) + "</b>" + (gate ? '<p class="warnline">' + esc(gate) + "</p>" : "") +
+      p.steps.map(function (s, si) {
+        var key = pi + "-" + si, on = !!c.checks[key];
+        return '<label class="checkrow"><input type="checkbox" data-check="' + key + '" ' + (on ? "checked" : "") + (gate ? " disabled" : "") + "> " + esc(s) + "</label>";
+      }).join("") + "</div>";
+  }).join("");
+  var cb = document.getElementById("consent-box");
+  if (cb) cb.addEventListener("change", function () { c.consent = cb.checked; saveJSON("campaigns", camps); openCamp(id); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"), function (box) {
+    box.addEventListener("change", function () {
+      var k = box.getAttribute("data-check");
+      if (box.checked) c.checks[k] = true; else delete c.checks[k];
+      saveJSON("campaigns", camps);
+    });
+  });
+  bindActions(document.getElementById("view-camp"));
+  show("camp", true);
+}
+function econInputs() {
+  function n(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+  return { price: n("e-price"), prod: n("e-prod"), shipCost: n("e-shipcost"), shipCharged: n("e-shipcharged"), items: Math.max(0, parseInt(document.getElementById("e-items").value, 10) || 0), close: document.getElementById("e-close").value };
+}
+function renderEcon() {
+  var i = econInputs(), r = econCalc(i.price, i.prod, i.shipCost, i.shipCharged);
+  var totalNet = r.net * i.items;
+  var reserve = i.items ? reserveFor(totalNet) : 5000;
+  var rel = "";
+  if (i.close) { var d = new Date(i.close + "T12:00:00"); d.setDate(d.getDate() + 120); rel = " · reserve releases " + d.toISOString().slice(0, 10); }
+  document.getElementById("econ-out").innerHTML =
+    '<div class="card"><div class="statgrid">' +
+    '<div class="stat"><b>' + money2(r.buyer / 100) + '</b><span>buyer pays (item + shipping)</span></div>' +
+    '<div class="stat"><b>' + money2(r.net / 100) + '</b><span>net to beneficiary per item</span></div>' +
+    '<div class="stat"><b>' + money2(r.expected / 100) + '</b><span>per item after 5% refund sensitivity</span></div>' +
+    '<div class="stat"><b>' + money2(totalNet / 100) + '</b><span>projected net at ' + i.items + ' items</span></div>' +
+    '<div class="stat"><b>' + money2(reserve / 100) + '</b><span>chargeback reserve held</span></div></div>' +
+    '<p class="tiny">Processing ' + money2(r.processing / 100) + " (2.9% + $0.30 on the total charged) · platform fee $2.50 flat · production " + money2(i.prod) + " · shipping cost " + money2(i.shipCost) + rel + ". Multi-item carts change the per-item figure — shipping is charged once and the fee is per item — regenerate for the real product before publishing any number.</p></div>";
+  document.getElementById("disclosure").innerHTML = "<p>" + esc(disclosureText(money2(r.net / 100))) + "</p>";
+}
+function planText(c) {
+  var lines = ["CAMPAIGN PLAN — " + c.name, "Beneficiary: " + c.beneficiary + " (" + c.type + ")" + (c.memorial ? " · MEMORIAL" : ""), "Status: PLANNING ONLY — program documents are DRAFT, FOR ATTORNEY/CPA REVIEW, NOT YET IN USE.", ""];
+  PHASES.forEach(function (p, pi) {
+    lines.push(p.name);
+    p.steps.forEach(function (s, si) { lines.push("  [" + (c.checks[pi + "-" + si] ? "x" : " ") + "] " + s); });
+    lines.push("");
+  });
+  lines.push("Campaigns run on ShiftWorx (shiftworx.net). This plan takes no payments and confers no verification.");
+  return lines.join("\n");
+}
+function bindActions(root) {
+  Array.prototype.forEach.call(root.querySelectorAll("[data-act]"), function (b) {
+    if (b.__bound) return; b.__bound = true;
+    b.addEventListener("click", function () {
+      var act = b.getAttribute("data-act");
+      if (act === "back") { renderHome(); show("home"); }
+      else if (act === "go-econ") { show("econ", true); renderEcon(); }
+      else if (act === "go-shiftworx") show("shiftworx", true);
+      else if (act === "open-shiftworx") openExt("https://shiftworx.net/");
+      else if (act === "new-campaign") {
+        var nc = { id: "c" + Date.now(), name: "New campaign", beneficiary: "Beneficiary", type: "department", memorial: false, consent: false, checks: {}, econ: { price: 29.99, prod: 10.05, shipCost: 4.49, shipCharged: 5.99, items: 50 } };
+        camps.unshift(nc); saveJSON("campaigns", camps); XP.success(); openCamp(nc.id); toast("Campaign started — set its details at the top.");
+      }
+      else if (act === "save-camp") {
+        var c2 = byId(curId); if (!c2) return;
+        c2.name = document.getElementById("c-name").value.trim() || c2.name;
+        c2.beneficiary = document.getElementById("c-bene").value.trim() || c2.beneficiary;
+        c2.type = document.getElementById("c-type").value;
+        c2.memorial = document.getElementById("c-mem").value === "yes";
+        saveJSON("campaigns", camps); XP.success(); openCamp(curId); toast("Campaign details saved.");
+      }
+      else if (act === "export-plan") { var c = byId(curId); if (c) { exportText(planText(c), "campaign-plan.txt"); XP.success(); } }
+      else if (act === "copy-disclosure") {
+        var i = econInputs(), r = econCalc(i.price, i.prod, i.shipCost, i.shipCharged);
+        exportText(disclosureText(money2(r.net / 100)), "buyer-disclosure.txt"); XP.success(); toast("Disclosure saved as a text file.");
+      }
+    });
+  });
+}
+["e-price", "e-prod", "e-shipcost", "e-shipcharged", "e-items", "e-close"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", renderEcon);
+});
+bindActions(document);
+Array.prototype.forEach.call(document.querySelectorAll("nav#tabs button"), function (b) {
+  b.addEventListener("click", function () { if (b.dataset.view === "home") renderHome(); if (b.dataset.view === "econ") renderEcon(); show(b.dataset.view, true); });
+});
+window.__app = { camps: function () { return camps; }, econCalc: econCalc, reserveFor: reserveFor, disclosureText: disclosureText, phaseGate: phaseGate, phases: PHASES, xpCount: function () { return XP.count(); } };
+renderHome(); renderEcon(); show("home");
+
+</script>
+</body>
+</html>
